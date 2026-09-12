@@ -16,7 +16,7 @@ type service struct {
 	repo domain.TripRepository
 }
 
-func NewService(repo domain.TripRepository) *service {
+func NewTripService(repo domain.TripRepository) *service {
 	return &service{
 		repo: repo,
 	}

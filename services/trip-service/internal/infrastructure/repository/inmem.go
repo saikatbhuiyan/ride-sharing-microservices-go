@@ -5,19 +5,19 @@ import (
 	"ride-sharing/services/trip-service/internal/domain"
 )
 
-type InMemoryRepository struct {
-	trips map[string]*domain.TripModel
-	fares map[string]*domain.RideFareModel
+type inmemRepository struct {
+	trips     map[string]*domain.TripModel
+	rideFares map[string]*domain.RideFareModel
 }
 
-func NewInMemoryRepository() *InMemoryRepository {
-	return &InMemoryRepository{
-		trips: make(map[string]*domain.TripModel),
-		fares: make(map[string]*domain.RideFareModel),
+func NewInmemRepository() *inmemRepository {
+	return &inmemRepository{
+		trips:     make(map[string]*domain.TripModel),
+		rideFares: make(map[string]*domain.RideFareModel),
 	}
 }
 
-func (r *InMemoryRepository) CreateTrip(ctx context.Context, trip *domain.TripModel) (*domain.TripModel, error) {
+func (r *inmemRepository) CreateTrip(ctx context.Context, trip *domain.TripModel) (*domain.TripModel, error) {
 	r.trips[trip.ID.Hex()] = trip
 	return trip, nil
 }
